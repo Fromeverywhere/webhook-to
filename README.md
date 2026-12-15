@@ -2,7 +2,7 @@
 
 [![release](https://img.shields.io/github/v/release/Fromeverywhere/webhook-to?color=2f81f7)](https://github.com/Fromeverywhere/webhook-to/releases)
 [![ci](https://github.com/Fromeverywhere/webhook-to/actions/workflows/release.yml/badge.svg)](https://github.com/Fromeverywhere/webhook-to/actions/workflows/release.yml)
-[![ghcr](https://img.shields.io/badge/ghcr.io-webhook--to--src%3A1.5.1-2496ed?logo=docker&logoColor=white)](https://github.com/Fromeverywhere/webhook-to-src/pkgs/container/webhook-to-src)
+[![ghcr](https://img.shields.io/badge/ghcr.io-webhook--to--src%3A1.5.2-2496ed?logo=docker&logoColor=white)](https://github.com/Fromeverywhere/webhook-to-src/pkgs/container/webhook-to-src)
 [![dockerhub](https://img.shields.io/docker/pulls/fromeverywhere/webhook-to?logo=docker&logoColor=white)](https://hub.docker.com/r/fromeverywhere/webhook-to)
 [![license](https://img.shields.io/github/license/Fromeverywhere/webhook-to)](LICENSE)
 
@@ -17,7 +17,7 @@
 - **反向回调**：在企业微信应用里点菜单 / 发一句话 → Webhook-To 调上游 API（MoviePilot 等）→ 把结果作为消息回给用户
 - **管理**：内置 WebUI（v1.5.0 面板式改版：左侧导航 + 顶栏布局，宝塔 / 1Panel 风格），九个页面全流程可视化操作，无需手写 YAML
 
-镜像标签 `1.5.1` / `1.5` / `latest`，`linux/amd64` + `linux/arm64` 同一份索引，GHCR 与 Docker Hub 内容一致。
+镜像标签 `1.5.2` / `1.5` / `latest`，`linux/amd64` + `linux/arm64` 同一份索引，GHCR 与 Docker Hub 内容一致。
 
 **目录**：[安装](#安装) · [快速上手](#快速上手) · [核心概念](#核心概念) · [调用入口](#调用入口) · [预设库](#预设库) · [规则路由架构](#规则路由架构) · [定时通知](#定时通知) · [回调验证](#回调验证企业微信-url-校验) · [回调规则](#回调规则反向控制) · [企微应用菜单](#企微应用自定义菜单) · [回调直通](#回调直通把企微回调原样转给上游) · [通知监听](#通知监听) · [回调监听](#回调监听) · [内置文档与新手指引](#内置文档与新手指引) · [安全](#安全) · [环境变量](#环境变量) · [数据目录](#数据目录) · [自己构建与发布](#自己构建与发布) · [常见问题](#常见问题)
 
@@ -30,7 +30,7 @@
 ```yaml
 services:
   webhook-to:
-    image: fromeverywhere/webhook-to:1.5.1
+    image: fromeverywhere/webhook-to:1.5.2
     container_name: webhook-to
     restart: unless-stopped
     ports:
@@ -57,7 +57,7 @@ docker compose up -d
 打开 `http://<host>:20010/` 即可。
 
 - `./data:/app/data`：**一个目录装下全部状态**（入站规则在 `data/rules/`，其余是设置、凭据、出站规则、回调、监听、日志），备份 / 迁移只拷这一个文件夹。
-- **离线导入**：`docker load < webhook-to-1.5.1.tar` 后把 `image:` 改成加载出来的镜像名即可。
+- **离线导入**：`docker load < webhook-to-1.5.2.tar` 后把 `image:` 改成加载出来的镜像名即可。
 
 ### docker run
 
@@ -68,16 +68,16 @@ docker run -d --name webhook-to --restart unless-stopped \
   -v "$PWD/data:/app/data" \
   -e TZ=Asia/Shanghai \
   -e RULES_DIR=data/rules/ \
-  fromeverywhere/webhook-to:1.5.1
+  fromeverywhere/webhook-to:1.5.2
 ```
 
 ### 镜像与标签
 
 | 标签 | 说明 |
 | --- | --- |
-| `fromeverywhere/webhook-to:1.5.1` | 精确版本（推荐固定用这个） |
+| `fromeverywhere/webhook-to:1.5.2` | 精确版本（推荐固定用这个） |
 | `fromeverywhere/webhook-to:1.3` / `latest` | 同一份镜像的移动别名 |
-| `ghcr.io/fromeverywhere/webhook-to-src:1.5.1` | 同内容镜像；**私有包**，拉取前需 `docker login ghcr.io` |
+| `ghcr.io/fromeverywhere/webhook-to-src:1.5.2` | 同内容镜像；**私有包**，拉取前需 `docker login ghcr.io` |
 
 双架构（amd64 / arm64）由 CI 构建；Docker Hub 上的镜像由工作流从 GHCR 原样复制，两处 digest 一致。
 
